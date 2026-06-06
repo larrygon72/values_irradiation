@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Values Irradiation v10.4</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* ── Colores vivos ── */
+  --blue:#4C6EF5;   --blue-l:#748FFC;  --blue-dim:rgba(76,110,245,.13);
+  --green:#2FB344;  --green-l:#69DB7C;
+  --teal:#20C5D8;   --teal-l:#66D9E8;  --teal-dim:rgba(32,197,216,.13);
+  --orange:#FF922B; --orange-l:#FFA94D;
+  --red:#FA5252;    --red-l:#FF6B6B;
+  --purple:#BE4BDB; --purple-l:#DA77F2;
+  --yellow:#FFD43B; --yellow-l:#FFE066;
+  --cyan:#15AABF;   --cyan-l:#4ECCD9;
+
+  /* ── Fondos ── */
+  --bg:#0B0E17;  --bg2:#111520;  --bg3:#171C2E;
+  --surf:#171C2E; --surf2:#1E2540; --surf3:#252D4E;
+
+  /* ── Bordes y texto ── */
+  --brd:rgba(255,255,255,.07);  --brd2:rgba(255,255,255,.14);  --brd3:rgba(255,255,255,.22);
+  --txt:#F1F3F9;  --txt2:#A0AABF;  --txt3:#7A84A0;
+
+  --r:12px; --rsm:8px; --rlg:18px;
+  --sh:0 6px 30px rgba(0,0,0,.5);
+  --fh:'Rajdhani',sans-serif; --fb:'DM Sans',sans-serif;
+  --an:.2s cubic-bezier(.4,0,.2,1);
+
+  /* Glow helpers */
+  --glow-blue: 0 0 18px rgba(76,110,245,.4);
+  --glow-teal: 0 0 18px rgba(32,197,216,.4);
+  --glow-green:0 0 18px rgba(47,179,68,.4);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{font-family:var(--fb);background:var(--bg);color:var(--txt);font-size:15px;line-height:1.5}
+button,input,select,textarea{font-family:inherit}
+button{cursor:pointer;border:none;background:none}
+
+/* ── SCREENS ── */
+.sc{position:absolute;inset:0;display:none;flex-direction:column;overflow:hidden}
+.sc.on{display:flex}
+.sa{flex:1;overflow-y:auto;padding:18px 16px;scrollbar-width:thin;scrollbar-color:var(--brd3) transparent}
+.sa::-webkit-scrollbar{width:4px}
+.sa::-webkit-scrollbar-thumb{background:var(--surf3);border-radius:2px}
+
+/* ── BARS ── */
+.tb{display:flex;align-items:center;gap:10px;padding:14px 16px 10px;flex-shrink:0}
+.tb h1{font-family:var(--fh);font-size:19px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.bb{flex-shrink:0;display:flex;gap:8px;padding:10px 16px;border-top:1px solid var(--brd);background:var(--bg2);align-items:center}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 18px;
+  border-radius:var(--rsm);font-size:14px;font-weight:600;font-family:var(--fh);
+  letter-spacing:.04em;transition:all var(--an);white-space:nowrap}
+.bp{background:var(--blue);color:#fff;box-shadow:0 2px 12px rgba(76,110,245,.4)}
+.bp:hover{background:var(--blue-l);transform:translateY(-1px);box-shadow:var(--glow-blue)}
+.bg{background:var(--green);color:#fff;box-shadow:0 2px 12px rgba(47,179,68,.4)}
+.bg:hover{background:var(--green-l);transform:translateY(-1px);box-shadow:var(--glow-green)}
+.bt{background:var(--teal);color:#0B0E17;box-shadow:0 2px 12px rgba(32,197,216,.35)}
+.bt:hover{background:var(--teal-l);transform:translateY(-1px);box-shadow:var(--glow-teal)}
+.br{background:var(--red);color:#fff;box-shadow:0 2px 10px rgba(250,82,82,.35)}
+.br:hover{background:var(--red-l)}
+.bor{background:var(--orange);color:#fff;box-shadow:0 2px 10px rgba(255,146,43,.35)}
+.bor:hover{background:var(--orange-l)}
+.bo{background:transparent;color:var(--txt2);border:1px solid var(--brd3)}
+.bo:hover{background:var(--surf2);color:var(--txt);border-color:var(--blue-l)}
+.bw{width:100%}
+.bs{padding:7px 13px;font-size:13px}
+.btn:disabled{opacity:.35;cursor:not-allowed;transform:none!important;box-shadow:none!important}
+
+/* ── INPUTS ── */
+.fl{display:flex;flex-direction:column;gap:5px}
+.fl label{font-size:11px;font-weight:700;color:#8D96B2;letter-spacing:.06em;text-transform:uppercase}
+.fl input,.fl textarea,.fl select{
+  background:#1E2742;border:1px solid rgba(255,255,255,.18);border-radius:var(--rsm);
+  color:#F1F3F9;padding:9px 12px;font-size:14px;width:100%;appearance:none;
+  transition:border-color var(--an),box-shadow var(--an)}
+.fl input:focus,.fl textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(76,110,245,.2)}
+.fl input[readonly]{background:#0D1020;color:#9DAFD4;cursor:default;border-color:rgba(255,255,255,.1)}
+.fl textarea{resize:vertical;min-height:130px}
+.fl input[type=date],.fl input[type=time]{cursor:pointer}
+.fl input[type=date]::-webkit-calendar-picker-indicator,
+.fl input[type=time]::-webkit-calendar-picker-indicator{filter:invert(.55);cursor:pointer}
+.fr2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+/* ── AUTO BADGE ── */
+.cfr{position:relative}
+.cfr input[readonly]{padding-right:50px}
+.aut{position:absolute;right:9px;top:50%;transform:translateY(-50%);
+  background:rgba(32,197,216,.22);color:var(--teal);font-size:10px;font-weight:700;
+  padding:2px 7px;border-radius:4px;letter-spacing:.06em;text-transform:uppercase;pointer-events:none}
+
+/* ── CARD ── */
+.card{background:#1A2040;border:1px solid rgba(255,255,255,.14);border-radius:var(--r);overflow:hidden}
+.cardh{padding:11px 16px;font-family:var(--fh);font-weight:700;font-size:13px;
+  letter-spacing:.06em;text-transform:uppercase;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.4)}
+.cardb{padding:14px;display:flex;flex-direction:column;gap:12px;background:#1A2040}
+
+/* ── TABS ── */
+.tabs{display:flex;flex-shrink:0;background:var(--bg2);border-bottom:1px solid var(--brd);
+  padding:0 8px;gap:2px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{padding:10px 15px;font-family:var(--fh);font-size:12px;font-weight:700;letter-spacing:.07em;
+  color:var(--txt3);border:none;border-bottom:2px solid transparent;cursor:pointer;
+  transition:all var(--an);white-space:nowrap;text-transform:uppercase}
+.tab:hover{color:var(--txt2)}
+.tab.on{color:var(--blue-l);border-bottom-color:var(--blue-l)}
+.tp{display:none;flex-direction:column;gap:14px}
+.tp.on{display:flex}
+
+/* ── TOTAL BANNER ── */
+.totb{display:flex;align-items:center;justify-content:space-between;
+  background:var(--blue-dim);border:1px solid rgba(76,110,245,.35);
+  border-radius:var(--rsm);padding:10px 16px;width:100%}
+.totb-l{font-size:13px;color:var(--blue-l);font-weight:600}
+.totb-v{font-family:var(--fh);font-size:22px;font-weight:700;color:var(--blue-l)}
+
+/* ── URNAS BTN ── */
+.ucenter{display:flex;flex-direction:column;align-items:center;gap:12px;padding:4px 0}
+.burna{background:linear-gradient(135deg,var(--blue),var(--purple));color:#fff;
+  font-family:var(--fh);font-size:17px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  padding:12px 32px;border-radius:10px;transition:all var(--an);
+  box-shadow:0 4px 20px rgba(76,110,245,.45)}
+.burna:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(76,110,245,.6),var(--glow-blue)}
+
+/* ── OVERLAYS / MODALS ── */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;
+  align-items:center;justify-content:center;z-index:100;padding:10px;backdrop-filter:blur(6px)}
+.ov.on{display:flex}
+.modal{background:#0F1320;border:1px solid rgba(76,110,245,.3);border-radius:var(--rlg);
+  width:100%;max-width:480px;max-height:93vh;display:flex;flex-direction:column;overflow:hidden;
+  box-shadow:0 12px 50px rgba(0,0,0,.8);animation:min .26s ease}
+@keyframes min{from{opacity:0;transform:scale(.93) translateY(16px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.mhd{display:flex;align-items:center;justify-content:space-between;
+  padding:15px 20px;background:linear-gradient(135deg,var(--blue),#3B5BDB);flex-shrink:0}
+.mhd h3{font-family:var(--fh);font-size:18px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff}
+.mpill{background:rgba(255,255,255,.22);color:#fff;font-family:var(--fh);font-size:13px;
+  font-weight:700;padding:4px 14px;border-radius:20px;display:none}
+.mbdy{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:14px;
+  scrollbar-width:thin;scrollbar-color:var(--brd2) transparent;background:#0F1320}
+.mft{flex-shrink:0;padding:13px 20px;border-top:1px solid var(--brd);background:var(--bg2);display:flex;justify-content:center}
+
+/* ── RESULT DIALOG ── */
+.rdiag{position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;
+  align-items:center;justify-content:center;z-index:200;padding:20px;backdrop-filter:blur(6px)}
+.rdiag.on{display:flex}
+.rbox{background:var(--surf);border:1px solid var(--brd3);border-radius:var(--rlg);
+  padding:28px 28px 22px;width:100%;max-width:320px;text-align:center;box-shadow:var(--sh)}
+.rbox h3{font-family:var(--fh);font-size:17px;color:var(--txt2);margin-bottom:12px;
+  letter-spacing:.05em;text-transform:uppercase}
+.rbig{font-family:var(--fh);font-size:54px;font-weight:700;color:var(--blue-l);
+  line-height:1;text-shadow:var(--glow-blue)}
+.runit{font-size:17px;color:var(--txt2);margin-bottom:4px}
+.rsub{font-size:12px;color:var(--txt3);margin-bottom:20px}
+
+/* ── EXPORT DIALOG ── */
+.exov{position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;
+  align-items:center;justify-content:center;z-index:300;padding:16px;backdrop-filter:blur(6px)}
+.exov.on{display:flex}
+.exbox{background:var(--bg2);border:1px solid var(--brd3);border-radius:var(--rlg);
+  width:100%;max-width:420px;box-shadow:var(--sh);display:flex;flex-direction:column;overflow:hidden;
+  animation:min .26s ease}
+.exhd{background:linear-gradient(135deg,var(--teal),#0C8599);padding:16px 20px;
+  display:flex;align-items:center;gap:10px}
+.exhd h3{font-family:var(--fh);font-size:18px;font-weight:700;letter-spacing:.06em;
+  text-transform:uppercase;color:#0B0E17;flex:1}
+.exctx{font-size:11px;color:rgba(0,0,0,.5);font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.exfmt{padding:14px;display:flex;flex-direction:column;gap:8px}
+.exfmt-btn{display:flex;align-items:center;gap:14px;padding:13px 14px;
+  background:var(--surf2);border:1px solid var(--brd2);border-radius:var(--rsm);
+  cursor:pointer;transition:all var(--an);text-align:left;position:relative;overflow:hidden}
+.exfmt-btn::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.03));opacity:0;transition:opacity var(--an)}
+.exfmt-btn:hover{border-color:var(--teal);background:var(--teal-dim);transform:translateX(2px)}
+.exfmt-btn:hover::before{opacity:1}
+.exfmt-btn .eico{font-size:26px;flex-shrink:0;width:36px;text-align:center}
+.exfmt-btn .etxt{display:flex;flex-direction:column;gap:2px;flex:1}
+.exfmt-btn .etit{font-weight:700;font-size:14px;color:var(--txt);font-family:var(--fh);letter-spacing:.04em}
+.exfmt-btn .esub{font-size:11px;color:var(--txt3)}
+.exfmt-btn .earr{font-size:16px;color:var(--txt3);transition:color var(--an)}
+.exfmt-btn:hover .earr{color:var(--teal)}
+.exft{padding:0 14px 14px;display:flex;justify-content:center}
+
+/* ── SAVE CONFIRM DIALOG (ruta de guardado) ── */
+.scov{position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;
+  align-items:center;justify-content:center;z-index:400;padding:16px;backdrop-filter:blur(6px)}
+.scov.on{display:flex}
+.scbox{background:var(--bg2);border:1px solid var(--brd3);border-radius:var(--rlg);
+  width:100%;max-width:460px;overflow:hidden;box-shadow:var(--sh);animation:min .26s ease}
+.schd{padding:16px 20px;display:flex;align-items:center;gap:10px;
+  background:linear-gradient(135deg,var(--green),#1E8C33)}
+.schd .sick{font-size:24px}
+.schd h3{font-family:var(--fh);font-size:17px;font-weight:700;letter-spacing:.05em;color:#fff;flex:1}
+.scbdy{padding:18px 20px;display:flex;flex-direction:column;gap:14px}
+/* Terminal block */
+.terminal{background:#060810;border:1px solid rgba(32,197,216,.25);border-radius:var(--rsm);
+  padding:14px 16px;font-family:'Courier New',monospace;font-size:13px;line-height:1.8;
+  box-shadow:inset 0 0 20px rgba(0,0,0,.4),0 0 0 1px rgba(32,197,216,.08)}
+.term-line{display:flex;align-items:flex-start;gap:8px}
+.term-prompt{color:#2FB344;font-weight:700;flex-shrink:0;user-select:none}
+.term-cmd{color:#748FFC}
+.term-out{color:var(--teal-l)}
+.term-path{color:var(--yellow);font-weight:700;word-break:break-all}
+.term-ok{color:#2FB344;font-weight:700}
+.term-dim{color:var(--txt3)}
+.term-cursor{display:inline-block;width:8px;height:14px;background:var(--teal);
+  border-radius:2px;animation:blink 1s step-end infinite;vertical-align:middle;margin-left:2px}
+@keyframes blink{50%{opacity:0}}
+/* File info */
+.fileinfo{background:var(--surf2);border:1px solid var(--brd2);border-radius:var(--rsm);
+  padding:12px 14px;display:flex;align-items:center;gap:12px}
+.fext{font-family:var(--fh);font-size:22px;font-weight:700;color:#fff;
+  width:44px;height:44px;border-radius:8px;display:flex;align-items:center;justify-content:center;
+  font-size:12px;letter-spacing:.04em;flex-shrink:0}
+.fext.csv{background:linear-gradient(135deg,#2FB344,#1E8C33)}
+.fext.json{background:linear-gradient(135deg,#FF922B,#E67700)}
+.fext.txt{background:linear-gradient(135deg,#4C6EF5,#3B5BDB)}
+.fdetails{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
+.fname{font-weight:700;font-size:14px;color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fmeta{font-size:11px;color:var(--txt3)}
+.scft{padding:0 20px 18px;display:flex;gap:8px;justify-content:flex-end}
+
+/* ── LOGIN ── */
+#sl{align-items:center;justify-content:center;
+  background:radial-gradient(ellipse at 50% -10%,rgba(76,110,245,.22) 0%,transparent 60%),var(--bg)}
+.lb{width:100%;max-width:380px;padding:34px 28px;background:var(--surf);
+  border:1px solid var(--brd3);border-radius:var(--rlg);box-shadow:var(--sh);
+  display:flex;flex-direction:column;gap:16px;animation:fsu .4s ease}
+@keyframes fsu{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.ltit{text-align:center;font-family:var(--fh);font-size:26px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.lsub{text-align:center;font-size:13px;color:var(--txt3);margin-top:-8px}
+.lerr{background:rgba(250,82,82,.15);border:1px solid rgba(250,82,82,.35);color:#FF8787;
+  border-radius:var(--rsm);padding:8px 12px;font-size:13px;display:none}
+.lok{background:rgba(47,179,68,.15);border:1px solid rgba(47,179,68,.35);color:#8CE99A;
+  border-radius:var(--rsm);padding:8px 12px;font-size:13px;display:none}
+.lft{text-align:center;font-size:11px;color:var(--txt3);margin-top:4px}
+
+/* ── MENU ── */
+.mhero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:8px;padding:16px;overflow-y:auto}
+.mtit{font-family:var(--fh);font-size:30px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  background:linear-gradient(135deg,var(--blue-l),var(--teal-l));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 0 12px rgba(76,110,245,.4))}
+.mdose{font-family:var(--fh);font-size:15px;color:var(--txt2);letter-spacing:.04em}
+.mdose span{color:var(--teal-l);font-weight:700;text-shadow:0 0 8px rgba(102,217,232,.5)}
+.mcalc{width:100%;max-width:320px;display:flex;flex-direction:column;gap:10px;
+  padding:16px;background:var(--surf);border:1px solid var(--brd2);border-radius:var(--r);margin-top:8px}
+.mcalc label{font-size:11px;font-weight:700;color:var(--txt3);letter-spacing:.06em;text-transform:uppercase}
+.mgrid{width:100%;max-width:320px;display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:4px}
+.mgrid .btn{font-size:13px;padding:10px}
+.mbot{flex-shrink:0;display:flex;justify-content:space-between;align-items:center;
+  padding:11px 16px;border-top:1px solid var(--brd);background:var(--bg2)}
+.micons{display:flex;gap:6px}
+.nicn{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 10px;
+  border-radius:var(--rsm);transition:background var(--an);position:relative}
+.nicn:hover{background:var(--surf2)}
+.nicn svg{width:22px;height:22px;color:var(--txt2)}
+.nicn:hover svg{color:var(--blue-l)}
+.nicn span{font-size:10px;color:var(--txt3);font-weight:600;letter-spacing:.03em}
+.nbdg{position:absolute;top:2px;right:4px;background:var(--red);color:#fff;
+  font-size:9px;font-weight:700;width:16px;height:16px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 0 8px rgba(250,82,82,.6)}
+.dbdg{background:linear-gradient(135deg,var(--teal),var(--cyan));color:#0B0E17;
+  font-family:var(--fh);font-size:13px;font-weight:700;padding:4px 12px;border-radius:20px;
+  letter-spacing:.04em;box-shadow:var(--glow-teal)}
+.sbdg{background:var(--orange);color:#fff;font-size:12px;font-weight:700;
+  padding:3px 10px;border-radius:20px;display:none;margin-left:auto;
+  box-shadow:0 0 10px rgba(255,146,43,.5)}
+
+/* ── TABLES ── */
+.twrap{border-radius:var(--r);overflow:hidden;border:1px solid var(--brd2)}
+.dtbl{width:100%;border-collapse:collapse;font-size:13px}
+.dtbl th{background:var(--surf3);color:var(--txt2);font-family:var(--fh);font-weight:700;
+  font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:9px 10px;
+  text-align:center;border-bottom:1px solid var(--brd3);position:sticky;top:0;z-index:2}
+.dtbl td{padding:8px 10px;text-align:center;border-bottom:1px solid var(--brd);color:var(--txt2)}
+.dtbl tr.hl td{background:var(--teal-dim);color:var(--teal-l);font-weight:700}
+.dtbl tr:hover td{background:var(--surf2)}
+
+/* ── MULTIDOSIS ── */
+.dc{background:#1A2040;border:1px solid rgba(255,255,255,.10);border-radius:var(--r);overflow:hidden;
+  transition:border-color var(--an),box-shadow var(--an)}
+.dc.on{border-color:rgba(76,110,245,.5);box-shadow:0 2px 20px rgba(76,110,245,.18)}
+.dch{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#1A2040;border-bottom:1px solid rgba(255,255,255,.08)}
+.dnum{width:28px;height:28px;border-radius:50%;background:#4A5270;color:#fff;
+  font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  transition:background var(--an),box-shadow var(--an)}
+.dc.on .dnum{background:var(--blue);box-shadow:0 0 10px rgba(76,110,245,.6)}
+.dtit{font-weight:600;font-size:14px;flex:1;color:#D0D8F0}
+.apill{background:rgba(76,110,245,.22);color:var(--blue-l);font-size:11px;font-weight:700;
+  padding:2px 10px;border-radius:20px;display:none;border:1px solid rgba(76,110,245,.3)}
+.dc.on .apill{display:inline-block}
+.dcb{padding:14px;display:flex;flex-direction:column;gap:12px;background:#1A2040}
+.srow{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.slbl{font-size:13px;color:#C5CCE0;font-weight:600}
+.sval{font-weight:700;color:var(--blue-l);font-family:var(--fh);font-size:16px;text-shadow:0 0 8px rgba(116,143,252,.5)}
+input[type=range]{-webkit-appearance:none;width:100%;height:5px;background:#2E3760;
+  border-radius:3px;cursor:pointer;outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;
+  border-radius:50%;background:var(--blue);border:2px solid var(--bg);
+  box-shadow:0 0 8px rgba(76,110,245,.6);transition:transform var(--an);cursor:pointer}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.25);box-shadow:0 0 14px rgba(76,110,245,.8)}
+.dc.on input[type=range]::-webkit-slider-thumb{background:var(--blue-l)}
+.tres{display:flex;align-items:center;justify-content:space-between;
+  background:#0D1020;border-radius:var(--rsm);padding:11px 14px;border:1px solid rgba(255,255,255,.10)}
+.treslbl{font-size:12px;color:#9DA6BE;display:flex;align-items:center;gap:6px;font-weight:600}
+.tresval{font-family:var(--fh);font-size:20px;font-weight:700;color:#8D96B2}
+.dc.on .tres{border-color:rgba(76,110,245,.3);background:rgba(76,110,245,.09)}
+.dc.on .tresval{color:var(--blue-l);text-shadow:0 0 8px rgba(116,143,252,.4)}
+.mdsummary{display:none;align-items:center;justify-content:center;gap:6px;
+  padding:10px 16px;background:rgba(76,110,245,.12);border:1px solid rgba(76,110,245,.2);
+  border-radius:var(--rsm);font-family:var(--fh);font-size:14px;font-weight:600;color:var(--blue-l)}
+
+/* ── SETTINGS ── */
+.ssc{background:var(--surf);border:1px solid var(--brd2);border-radius:var(--r);
+  padding:18px;display:flex;flex-direction:column;gap:14px}
+.ssc h3{font-family:var(--fh);font-size:15px;font-weight:700;letter-spacing:.05em;
+  text-transform:uppercase;color:var(--txt2)}
+.div{border:none;border-top:1px solid var(--brd)}
+
+/* ── TODAY ── */
+.todres{text-align:center;padding:24px;background:var(--surf);
+  border:1px solid var(--brd2);border-radius:var(--r)}
+.bigT{font-family:var(--fh);font-size:52px;font-weight:700;color:var(--blue-l);
+  letter-spacing:.02em;text-shadow:var(--glow-blue)}
+.bigU{font-size:18px;color:var(--txt2)}
+
+/* ── RECORDS ── */
+.remp{text-align:center;padding:40px 20px;color:var(--txt3);font-size:14px}
+.ritem{background:var(--surf);border:1px solid var(--brd2);border-radius:var(--rsm);
+  padding:12px 14px;font-size:13px;color:var(--txt2);display:flex;flex-direction:column;gap:5px}
+.rdate{font-weight:700;color:var(--txt);font-size:14px}
+.rdets{display:flex;gap:14px;flex-wrap:wrap}
+.rdets span{color:var(--txt3)}
+.rdets strong{color:var(--teal-l)}
+.robs{font-size:12px;color:var(--txt3);margin-top:2px;font-style:italic}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:76px;left:50%;transform:translateX(-50%);
+  background:var(--surf3);border:1px solid var(--brd3);border-radius:var(--rsm);
+  padding:9px 18px;font-size:13px;color:var(--txt);z-index:999;
+  box-shadow:var(--sh);opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1}
+
+/* ── BACK BTN ── */
+.back{background:var(--surf2);color:var(--txt2);border:1px solid var(--brd2);
+  border-radius:var(--rsm);padding:6px 14px;font-size:13px;transition:all var(--an)}
+.back:hover{background:var(--surf3);color:var(--txt);border-color:var(--blue-l)}
+</style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- RESULT DIALOG -->
+<div class="rdiag" id="rdiag">
+  <div class="rbox">
+    <h3>Tiempo de irradiación</h3>
+    <div class="rbig" id="rTime">—</div>
+    <div class="runit">segundos</div>
+    <div class="rsub" id="rSub"></div>
+    <button class="btn bp bw" onclick="closeR()">Aceptar</button>
+  </div>
+</div>
+
+<!-- EXPORT FORMAT DIALOG -->
+<div class="exov" id="exov">
+  <div class="exbox">
+    <div class="exhd">
+      <span style="font-size:22px">📦</span>
+      <h3>Exportar datos</h3>
+      <span class="exctx" id="exctx">Formulario</span>
+    </div>
+    <div class="exfmt">
+      <button class="exfmt-btn" onclick="doExport('csv')">
+        <span class="eico">📊</span>
+        <span class="etxt">
+          <span class="etit">CSV</span>
+          <span class="esub">Compatible con Excel, LibreOffice y cualquier hoja de cálculo</span>
+        </span>
+        <span class="earr">›</span>
+      </button>
+      <button class="exfmt-btn" onclick="doExport('json')">
+        <span class="eico">🗂</span>
+        <span class="etxt">
+          <span class="etit">JSON</span>
+          <span class="esub">Datos estructurados completos, fácil de procesar</span>
+        </span>
+        <span class="earr">›</span>
+      </button>
+      <button class="exfmt-btn" onclick="doExport('txt')">
+        <span class="eico">📝</span>
+        <span class="etxt">
+          <span class="etit">TXT</span>
+          <span class="esub">Texto plano formateado, ideal para imprimir</span>
+        </span>
+        <span class="earr">›</span>
+      </button>
+    </div>
+    <div class="exft">
+      <button class="btn bo bs bw" onclick="closeExDlg()">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- SAVE CONFIRM DIALOG (terminal + ruta) -->
+<div class="scov" id="scov">
+  <div class="scbox">
+    <div class="schd">
+      <span class="sick">✅</span>
+      <h3>Exportación completada</h3>
+    </div>
+    <div class="scbdy">
+      <div class="fileinfo">
+        <div class="fext" id="scFext">CSV</div>
+        <div class="fdetails">
+          <div class="fname" id="scFname">archivo.csv</div>
+          <div class="fmeta" id="scFmeta">—</div>
+        </div>
+      </div>
+      <div class="terminal" id="scTerm">
+        <!-- filled by JS -->
+      </div>
+    </div>
+    <div class="scft">
+      <button class="btn bt" onclick="closeScDlg()">Aceptar</button>
+    </div>
+  </div>
+</div>
+
+<!-- URNAS MODAL -->
+<div class="ov" id="urnaModal">
+  <div class="modal">
+    <div class="mhd">
+      <h3>🏺 Registro de Urnas</h3>
+      <span class="mpill" id="mpill">Total: 0</span>
+    </div>
+    <div class="mbdy" id="mbdy"></div>
+    <div class="mft">
+      <button class="btn bp" style="padding:11px 48px" onclick="closeUrna()">Confirmar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ LOGIN ══════════ -->
+<div class="sc on" id="sl">
+  <div class="lb">
+    <div style="text-align:center">
+      <svg width="72" height="72" viewBox="0 0 72 72" fill="none">
+        <circle cx="36" cy="36" r="35" fill="#171C2E" stroke="#4C6EF5" stroke-width="1.5"/>
+        <circle cx="36" cy="36" r="7" fill="#20C5D8"/>
+        <circle cx="36" cy="36" r="7" fill="#20C5D8" opacity=".3" style="filter:blur(4px)"/>
+        <ellipse cx="36" cy="36" rx="20" ry="8" stroke="#4C6EF5" stroke-width="1.5" fill="none"/>
+        <ellipse cx="36" cy="36" rx="20" ry="8" stroke="#748FFC" stroke-width="1.5" fill="none" opacity=".6" transform="rotate(60 36 36)"/>
+        <ellipse cx="36" cy="36" rx="20" ry="8" stroke="#748FFC" stroke-width="1.5" fill="none" opacity=".6" transform="rotate(120 36 36)"/>
+      </svg>
+    </div>
+    <div class="ltit">Values Irradiation</div>
+    <div class="lsub">Control de irradiación Co-60 · v10.4</div>
+    <div class="lerr" id="lerr"></div>
+    <div class="lok"  id="lok"></div>
+    <div class="fl">
+      <label>Usuario</label>
+      <input type="text" id="luser" placeholder="Introduce tu usuario" autocomplete="username" onkeydown="if(event.key==='Enter')lStep()">
+    </div>
+    <div class="fl" id="lpassF" style="display:none">
+      <label>Contraseña</label>
+      <input type="password" id="lpass" placeholder="Contraseña" autocomplete="current-password" onkeydown="if(event.key==='Enter')lSubmit()">
+    </div>
+    <button class="btn bt bw" id="lbtn" onclick="lStep()">Continuar</button>
+    <button class="btn bo bs" id="lchg" style="display:none" onclick="lReset()">Cambiar usuario</button>
+    <div class="lft">by Heute schöne Tag · V10_4_2026</div>
+  </div>
+</div>
+
+<!-- ══════════ MENU ══════════ -->
+<div class="sc" id="smenu">
+  <div class="tb" style="padding-bottom:10px">
+    <div>
+      <div style="font-family:var(--fh);font-size:11px;color:var(--txt3);letter-spacing:.08em;text-transform:uppercase">Bienvenido</div>
+      <div style="font-family:var(--fh);font-size:20px;font-weight:700" id="muser">—</div>
+    </div>
+    <div class="dbdg" id="dbdg">70 Gy</div>
+  </div>
+  <div class="mhero">
+    <div class="mtit">Calculadora Co-60</div>
+    <div class="mdose">Dosis activa: <span id="mdose">70</span> Gy</div>
+    <div class="mcalc">
+      <label>Calcular tiempo de irradiación</label>
+      <div class="fl"><input type="date" id="mdate"></div>
+      <button class="btn bg bw" onclick="calcMenu()">⚡ Calcular tiempo</button>
+    </div>
+    <div class="mgrid">
+      <button class="btn bt" onclick="go('today')">Dosis hoy</button>
+      <button class="btn bt" onclick="go('month')">Dosis mes</button>
+      <button class="btn bt" onclick="go('weekly')">Tabla anual</button>
+      <button class="btn bo" onclick="go('settings')">⚙ Ajustes</button>
+    </div>
+  </div>
+  <div class="mbot">
+    <div class="micons">
+      <button class="nicn" onclick="go('form')" title="Formulario">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+        <span>Formulario</span>
+        <span class="nbdg" id="nbf" style="display:none">0</span>
+      </button>
+      <button class="nicn" onclick="go('multidosis')" title="Multi-Dosis">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        <span>Multi-Dosis</span>
+      </button>
+    </div>
+    <button class="btn br bs" onclick="if(confirm('¿Cerrar sesión?'))go('sl')">Cerrar sesión</button>
+  </div>
+</div>
+
+<!-- ══════════ FORM ══════════ -->
+<div class="sc" id="sform">
+  <div class="tb">
+    <h1>Datos Irradiación</h1>
+    <div class="sbdg" id="sbdg">0</div>
+  </div>
+  <div class="tabs">
+    <button class="tab on"  onclick="stab('urnas',this)">URNAS</button>
+    <button class="tab"     onclick="stab('transp',this)">TRANSP</button>
+    <button class="tab"     onclick="stab('temp',this)">TEMP</button>
+    <button class="tab"     onclick="stab('irradia',this)">IRRADIA</button>
+    <button class="tab"     onclick="stab('obs',this)">OBS</button>
+  </div>
+  <div class="sa">
+    <div class="tp on" id="tp-urnas">
+      <div class="fl"><label>Fecha irradiación</label>
+        <input type="date" id="fchIrr" oninput="onFecha()"></div>
+      <div class="fr2">
+        <div class="fl"><label>Semana ISO (auto)</label>
+          <div class="cfr"><input type="text" id="semana" readonly placeholder="—"><span class="aut">auto</span></div></div>
+        <div class="fl"><label>Tasa Gy/s (auto)</label>
+          <div class="cfr"><input type="text" id="tasa" readonly placeholder="—"><span class="aut">auto</span></div></div>
+      </div>
+      <div class="fl"><label>Fecha montaje urnas</label>
+        <input type="date" id="fchMon"></div>
+      <div class="ucenter">
+        <div class="totb" id="totBan" style="display:none">
+          <span class="totb-l">Total urnas</span>
+          <span class="totb-v" id="totVal">0</span>
+        </div>
+        <button class="burna" onclick="openUrna()">🏺 Urnas</button>
+      </div>
+    </div>
+    <div class="tp" id="tp-transp">
+      <div class="fl"><label>Conductor / Responsable</label>
+        <input type="text" id="fResp" placeholder="Nombre del conductor"></div>
+      <div class="fr2">
+        <div class="fl"><label>H. ida inicio</label><input type="time" id="fHII"></div>
+        <div class="fl"><label>H. ida llegada</label><input type="time" id="fHIL"></div>
+      </div>
+      <div class="fr2">
+        <div class="fl"><label>H. vuelta inicio</label><input type="time" id="fHVI"></div>
+        <div class="fl"><label>H. vuelta llegada</label><input type="time" id="fHVL"></div>
+      </div>
+    </div>
+    <div class="tp" id="tp-temp">
+      <div class="fl"><label>Tª inicial (°C)</label>
+        <input type="number" id="fTi" step="0.1" placeholder="ej. 22.5" oninput="calcTm()"></div>
+      <div class="fl"><label>Tª final (°C)</label>
+        <input type="number" id="fTf" step="0.1" placeholder="ej. 23.0" oninput="calcTm()"></div>
+      <div class="fl"><label>Tª media (auto)</label>
+        <div class="cfr"><input type="text" id="fTm" readonly placeholder="—"><span class="aut">auto</span></div></div>
+    </div>
+    <div class="tp" id="tp-irradia">
+      <div class="fl"><label>Irradiador</label>
+        <input type="text" id="fIrr" placeholder="Nombre / ID del irradiador"></div>
+      <div class="fl"><label>Tiempo exposición (s) — auto</label>
+        <div class="cfr"><input type="text" id="fTexp" readonly placeholder="—"><span class="aut">auto</span></div></div>
+      <div class="fl"><label>Dosímetros</label>
+        <div class="cfr" id="dosWrap">
+          <input type="number" id="fDos" placeholder="Nº dosímetros" min="1">
+        </div></div>
+      <div class="fr2">
+        <div class="fl"><label>H. inicio irradiación</label><input type="time" id="fHini"></div>
+        <div class="fl"><label>H. fin irradiación</label><input type="time" id="fHfin"></div>
+      </div>
+    </div>
+    <div class="tp" id="tp-obs">
+      <div class="fl"><label>Observaciones</label>
+        <textarea id="fObs" placeholder="Escribe aquí tus observaciones…" rows="12"></textarea></div>
+    </div>
+  </div>
+  <div class="bb">
+    <button class="btn bo bs" onclick="go('menu')">← Volver</button>
+    <button class="btn bp bs" onclick="guardar()">Guardar <span id="gcnt"></span></button>
+    <button class="btn bor bs" id="bexp" onclick="openExDlg('form')" disabled>⬆ Exportar</button>
+    <button class="btn bo bs" onclick="go('records')">Registros <span id="rcnt"></span></button>
+  </div>
+</div>
+
+<!-- ══════════ RECORDS ══════════ -->
+<div class="sc" id="srecords">
+  <div class="tb">
+    <button class="back" onclick="go('form')">← Volver</button>
+    <h1>Registros guardados</h1>
+    <button class="btn br bs" style="margin-left:auto" onclick="clearRecs()">🗑 Limpiar</button>
+  </div>
+  <div class="sa" id="recList"><div class="remp">No hay registros</div></div>
+</div>
+
+<!-- ══════════ TODAY ══════════ -->
+<div class="sc" id="stoday">
+  <div class="tb">
+    <button class="back" onclick="go('menu')">← Volver</button>
+    <h1>Dosis hoy</h1>
+  </div>
+  <div class="sa" style="display:flex;flex-direction:column;gap:14px">
+    <div class="fl"><label>Dosis deseada (Gy)</label>
+      <input type="number" id="tdose" placeholder="Introduce la dosis en Gy" min="1" step="1"></div>
+    <button class="btn bp bw" onclick="calcToday()">⚡ Calcular tiempo</button>
+    <div id="todayRes" style="display:none">
+      <div class="todres">
+        <div style="font-size:12px;color:var(--txt3);margin-bottom:8px;font-family:var(--fh);letter-spacing:.05em;text-transform:uppercase">Tiempo de irradiación</div>
+        <div class="bigT" id="tdresT">—</div>
+        <div class="bigU">segundos</div>
+        <div style="margin-top:8px;font-size:12px;color:var(--txt3)" id="tdresD"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ MONTH ══════════ -->
+<div class="sc" id="smonth">
+  <div class="tb">
+    <button class="back" onclick="go('menu')">← Volver</button>
+    <h1 id="mthTitle">Dosis mes</h1>
+    <button class="btn bor bs" style="margin-left:auto" onclick="openExDlg('month')">⬆ Exportar</button>
+  </div>
+  <div class="sa">
+    <div class="twrap">
+      <table class="dtbl"><thead><tr><th>Día</th><th>Tasa (Gy/s)</th><th>Tiempo (s)</th></tr></thead>
+      <tbody id="monBody"></tbody></table>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ WEEKLY ══════════ -->
+<div class="sc" id="sweekly">
+  <div class="tb">
+    <button class="back" onclick="go('menu')">← Volver</button>
+    <h1 id="wkTitle">Tabla anual</h1>
+    <button class="btn bor bs" style="margin-left:auto" onclick="openExDlg('weekly')">⬆ Exportar</button>
+  </div>
+  <div class="sa">
+    <div class="twrap">
+      <table class="dtbl"><thead><tr><th>Sem.</th><th>Rango</th><th>Tiempo (s)</th></tr></thead>
+      <tbody id="wkBody"></tbody></table>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ MULTIDOSIS ══════════ -->
+<div class="sc" id="smultidosis">
+  <div class="tb">
+    <button class="back" onclick="go('menu')">← Volver</button>
+    <div style="flex:1">
+      <div style="font-family:var(--fh);font-size:19px;font-weight:700;letter-spacing:.04em">MULTI-DOSIS</div>
+      <div style="font-size:12px;color:var(--txt3);margin-top:1px">Tiempo calculado para la fecha de hoy</div>
+    </div>
+    <button class="btn br bs" onclick="clearMD()">✕ Limpiar</button>
+  </div>
+  <div class="sa" style="display:flex;flex-direction:column;gap:12px" id="mdCont"></div>
+  <div class="bb" style="justify-content:space-between">
+    <button class="btn bo bs" onclick="go('menu')">← Volver</button>
+    <div class="mdsummary" id="mdSumm" style="display:none">
+      <span>⚡</span><span id="mdSummTxt"></span>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ SETTINGS ══════════ -->
+<div class="sc" id="ssettings">
+  <div class="tb">
+    <button class="back" onclick="go('menu')">← Volver</button>
+    <h1>Ajustes</h1>
+  </div>
+  <div class="sa" style="display:flex;flex-direction:column;gap:16px">
+    <div class="ssc">
+      <h3>Dosis activa</h3>
+      <div class="fl"><label>Dosis (Gy)</label>
+        <input type="number" id="sdose" value="70" min="1" step="1"></div>
+      <button class="btn bt bw" onclick="saveDose()">Actualizar dosis</button>
+    </div>
+    <div class="ssc" id="admSec">
+      <h3>Gestión de usuarios</h3>
+      <div class="fl"><label>Nombre de usuario</label>
+        <input type="text" id="nusr" placeholder="Nuevo usuario"></div>
+      <div class="fl"><label>Contraseña</label>
+        <input type="password" id="npass" placeholder="Contraseña"></div>
+      <div class="fl"><label>Rol</label>
+        <select id="nrole"><option value="user">Usuario</option><option value="admin">Admin</option></select></div>
+      <button class="btn bp bw" onclick="addUsr()">Añadir usuario</button>
+      <hr class="div">
+      <div id="usrList"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════════════
+// PHYSICS Co-60
+// ══════════════════════════════════════════════════════
+const REF   = new Date(2024, 9, 16);
+const RR    = 0.27621757;
+const LAM   = Math.LN2 / (5.271 * 365.25);
+const msDay = 86400000;
+
+function rate(d)    { return RR * Math.exp(-LAM * (d - REF) / msDay); }
+function tExp(gy,d) { const r=rate(d); return r>0 ? gy/r : 0; }
+
+function isoWk(d) {
+  const dt=new Date(d); dt.setHours(0,0,0,0);
+  dt.setDate(dt.getDate()+3-(dt.getDay()+6)%7);
+  const w1=new Date(dt.getFullYear(),0,4);
+  return 1+Math.round(((dt-w1)/msDay-3+(w1.getDay()+6)%7)/7);
+}
+function fmt(d){ if(!d)return ''; return `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`; }
+function pd(s) { if(!s)return null; const[y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d); }
+function tod(d){ if(!d)return ''; return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
+
+// ══════════════════════════════════════════════════════
+// STATE
+// ══════════════════════════════════════════════════════
+const S={
+  user:null,isAdmin:false,dose:70,staged:[],
+  urna1:{n:'',date:'',lote:''},urna2:{n:'',date:'',lote:''},urna3:{n:'',date:'',lote:''},
+  md:[0,0,0,0,0,0],
+  exCtx:'form'  // qué botón abrió el diálogo de exportación
+};
+const LS={
+  users() { try{return JSON.parse(localStorage.getItem('vi_u')||'[]')}catch{return []} },
+  setU(u) { localStorage.setItem('vi_u',JSON.stringify(u)) },
+  dose()  { return parseFloat(localStorage.getItem('vi_d')||'70')||70 },
+  setD(d) { localStorage.setItem('vi_d',String(d)) },
+  staged(){ try{return JSON.parse(localStorage.getItem('vi_s')||'[]')}catch{return []} },
+  setS(s) { localStorage.setItem('vi_s',JSON.stringify(s)) },
+  md()    { try{return JSON.parse(localStorage.getItem('vi_md')||'[0,0,0,0,0,0]')}catch{return [0,0,0,0,0,0]} },
+  setMD(m){ localStorage.setItem('vi_md',JSON.stringify(m)) },
+};
+function boot(){
+  if(LS.users().length===0) LS.setU([{name:'Admin',pass:'Aedes',role:'admin',att:0,locked:false}]);
+  S.dose=LS.dose(); S.staged=LS.staged(); S.md=LS.md(); updStagedUI();
+}
+
+// ══════════════════════════════════════════════════════
+// NAVIGATION
+// ══════════════════════════════════════════════════════
+function go(id){
+  document.querySelectorAll('.sc').forEach(s=>s.classList.remove('on'));
+  document.getElementById('s'+id).classList.add('on');
+  if(id==='menu')       renderMenu();
+  if(id==='month')      renderMonth();
+  if(id==='weekly')     renderWeekly();
+  if(id==='multidosis') renderMD();
+  if(id==='settings')   renderSettings();
+  if(id==='records')    renderRecs();
+}
+
+// ══════════════════════════════════════════════════════
+// LOGIN
+// ══════════════════════════════════════════════════════
+function lStep(){
+  const name=document.getElementById('luser').value.trim();
+  if(!name){showErr('Introduce un nombre de usuario');return;}
+  const users=LS.users(); const u=users.find(u=>u.name.toLowerCase()===name.toLowerCase());
+  if(!u){
+    const p=prompt(`"${name}" no existe.\nCrea una contraseña para registrarte:`);
+    if(!p)return; const p2=prompt('Confirma la contraseña:');
+    if(p!==p2){showErr('Las contraseñas no coinciden');return;}
+    users.push({name,pass:p,role:'user',att:0,locked:false}); LS.setU(users);
+    showOk(`Usuario "${name}" creado. Introduce tu contraseña.`);
+  } else if(u.locked){showErr('Acceso bloqueado. Contacta con el administrador.');return;}
+  document.getElementById('lpassF').style.display='flex';
+  document.getElementById('lchg').style.display='block';
+  document.getElementById('lbtn').textContent='Entrar';
+  document.getElementById('lbtn').onclick=lSubmit;
+  document.getElementById('luser').disabled=true;
+  document.getElementById('lpass').focus();
+}
+function lSubmit(){
+  const name=document.getElementById('luser').value.trim();
+  const pass=document.getElementById('lpass').value;
+  if(!pass){showErr('Introduce la contraseña');return;}
+  const users=LS.users(); const i=users.findIndex(u=>u.name.toLowerCase()===name.toLowerCase());
+  if(i<0){showErr('Usuario no encontrado');return;}
+  const u=users[i]; if(u.locked){showErr('Acceso bloqueado.');return;}
+  if(u.pass===pass){
+    u.att=0; LS.setU(users); S.user=u.name; S.isAdmin=u.role==='admin'; S.dose=LS.dose(); go('menu');
+  } else {
+    u.att=(u.att||0)+1; const rem=3-u.att;
+    if(rem<=0){u.locked=true;LS.setU(users);showErr('Bloqueado. Demasiados intentos.');}
+    else{LS.setU(users);showErr(`Contraseña incorrecta. Quedan ${rem} intento${rem===1?'':'s'}.`);}
+    document.getElementById('lpass').value='';
+  }
+}
+function lReset(){
+  document.getElementById('luser').disabled=false; document.getElementById('luser').value='';
+  document.getElementById('lpass').value=''; document.getElementById('lpassF').style.display='none';
+  document.getElementById('lchg').style.display='none';
+  document.getElementById('lbtn').textContent='Continuar'; document.getElementById('lbtn').onclick=lStep;
+  showErr(''); document.getElementById('lok').style.display='none';
+}
+function showErr(m){const e=document.getElementById('lerr');if(!m){e.style.display='none';return;}e.textContent=m;e.style.display='block';document.getElementById('lok').style.display='none';}
+function showOk(m){const e=document.getElementById('lok');e.textContent=m;e.style.display='block';document.getElementById('lerr').style.display='none';}
+
+// ══════════════════════════════════════════════════════
+// MENU
+// ══════════════════════════════════════════════════════
+function renderMenu(){
+  document.getElementById('muser').textContent=S.user||'—';
+  document.getElementById('dbdg').textContent=S.dose+' Gy';
+  document.getElementById('mdose').textContent=S.dose;
+  document.getElementById('sdose').value=S.dose;
+  document.getElementById('mdate').value=tod(new Date());
+  const n=S.staged.length; const b=document.getElementById('nbf');
+  b.textContent=n; b.style.display=n>0?'flex':'none';
+}
+function calcMenu(){
+  const s=document.getElementById('mdate').value; if(!s){toast('Selecciona una fecha');return;}
+  const d=pd(s); const t=tExp(S.dose,d);
+  document.getElementById('rTime').textContent=t.toFixed(1);
+  document.getElementById('rSub').textContent=`${fmt(d)} · Dosis: ${S.dose} Gy · Tasa: ${rate(d).toFixed(6)} Gy/s`;
+  document.getElementById('rdiag').classList.add('on');
+}
+function closeR(){document.getElementById('rdiag').classList.remove('on');}
+
+// ══════════════════════════════════════════════════════
+// FORM
+// ══════════════════════════════════════════════════════
+function stab(name,btn){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  document.querySelectorAll('.tp').forEach(p=>p.classList.remove('on'));
+  btn.classList.add('on'); document.getElementById('tp-'+name).classList.add('on');
+}
+function onFecha(){
+  const v=document.getElementById('fchIrr').value; const d=pd(v);
+  if(!d){['semana','tasa','fTexp'].forEach(id=>document.getElementById(id).value='');return;}
+  const r=rate(d);
+  document.getElementById('semana').value=isoWk(d);
+  document.getElementById('tasa').value=r.toFixed(8);
+  document.getElementById('fTexp').value=r>0?(S.dose/r).toFixed(1):'';
+}
+function calcTm(){
+  const a=parseFloat(document.getElementById('fTi').value);
+  const b=parseFloat(document.getElementById('fTf').value);
+  document.getElementById('fTm').value=(!isNaN(a)&&!isNaN(b))?((a+b)/2).toFixed(1):'';
+}
+
+// ══════════════════════════════════════════════════════
+// URNAS
+// ══════════════════════════════════════════════════════
+const UCFG=[{key:'urna1',label:'Urna 1',color:'#4C6EF5'},{key:'urna2',label:'Urna 2',color:'#2FB344'},{key:'urna3',label:'Urna 3',color:'#BE4BDB'}];
+function openUrna(){
+  document.getElementById('mbdy').innerHTML=UCFG.map(({key,label,color})=>`
+    <div class="card">
+      <div class="cardh" style="background:${color}">${label}</div>
+      <div class="cardb">
+        <div class="fl"><label>Número de urnas</label>
+          <input type="number" id="${key}N" min="0" value="${S[key].n||''}" placeholder="0" oninput="uNum('${key}')"></div>
+        <div class="fl"><label>Fecha de sexado</label>
+          <input type="date" id="${key}D" value="${S[key].date?tod(new Date(S[key].date)):''}" oninput="uDate('${key}')"></div>
+        <div class="fl"><label>Lote (sexado − 6 días)</label>
+          <div class="cfr">
+            <input type="text" id="${key}L" readonly value="${S[key].lote||''}" placeholder="—" style="border-color:${color}88;color:#E0E6FF;background:#0D1020">
+            <span class="aut" style="color:${color}">auto</span>
+          </div></div>
+      </div>
+    </div>`).join('');
+  updMpill(); document.getElementById('urnaModal').classList.add('on');
+}
+function closeUrna(){document.getElementById('urnaModal').classList.remove('on'); updUrnaSum();}
+function uNum(key){S[key].n=document.getElementById(key+'N').value; updMpill();}
+function uDate(key){
+  const v=document.getElementById(key+'D').value; S[key].date=v;
+  if(v){const d=pd(v);const l=new Date(d);l.setDate(l.getDate()-6);
+    S[key].lote=fmt(l);document.getElementById(key+'L').value=S[key].lote;}
+  else{S[key].lote='';document.getElementById(key+'L').value='';}
+}
+function urnaTotal(){return (parseInt(S.urna1.n||0)||0)+(parseInt(S.urna2.n||0)||0)+(parseInt(S.urna3.n||0)||0);}
+function updMpill(){const t=urnaTotal();const p=document.getElementById('mpill');p.textContent=`Total: ${t}`;p.style.display=t>0?'inline-block':'none';}
+function updUrnaSum(){
+  const t=urnaTotal(); const ban=document.getElementById('totBan');
+  if(t>0){
+    document.getElementById('totVal').textContent=t; ban.style.display='flex';
+    const dos=Math.ceil(t/14); const inp=document.getElementById('fDos'); inp.value=dos; inp.readOnly=true;
+    const wrap=document.getElementById('dosWrap');
+    if(!wrap.querySelector('.aut')){const b=document.createElement('span');b.className='aut';b.textContent='auto';wrap.appendChild(b);}
+  } else {
+    ban.style.display='none';
+    const inp=document.getElementById('fDos'); inp.readOnly=false; inp.value='';
+    const b=document.getElementById('dosWrap').querySelector('.aut'); if(b)b.remove();
+  }
+}
+
+// ══════════════════════════════════════════════════════
+// FORM SAVE
+// ══════════════════════════════════════════════════════
+function guardar(){
+  const t=urnaTotal();
+  const ti_v=parseFloat(document.getElementById('fTi').value);
+  const tf_v=parseFloat(document.getElementById('fTf').value);
+  const tm=(!isNaN(ti_v)&&!isNaN(tf_v))?((ti_v+tf_v)/2).toFixed(1):'';
+  const rec={
+    fchIrr:document.getElementById('fchIrr').value, semana:document.getElementById('semana').value,
+    fchMon:document.getElementById('fchMon').value, nUrnas:t||'',
+    u1:{...S.urna1},u2:{...S.urna2},u3:{...S.urna3},
+    resp:document.getElementById('fResp').value, hII:document.getElementById('fHII').value,
+    hIL:document.getElementById('fHIL').value, hVI:document.getElementById('fHVI').value,
+    hVL:document.getElementById('fHVL').value, ti:document.getElementById('fTi').value,
+    tf:document.getElementById('fTf').value, tm,
+    irr:document.getElementById('fIrr').value, tasa:document.getElementById('tasa').value,
+    texp:document.getElementById('fTexp').value, dos:document.getElementById('fDos').value,
+    hIni:document.getElementById('fHini').value, hFin:document.getElementById('fHfin').value,
+    obs:document.getElementById('fObs').value, at:new Date().toISOString(),
+  };
+  S.staged.push(rec); LS.setS(S.staged); limpiarForm(); updStagedUI(); toast('✓ Registro guardado');
+}
+function limpiarForm(){
+  ['fchIrr','fchMon','semana','tasa','fTexp','fResp','fHII','fHIL','fHVI','fHVL',
+   'fTi','fTf','fTm','fIrr','fDos','fHini','fHfin','fObs']
+    .forEach(id=>{const e=document.getElementById(id);if(e){e.value='';if(id==='fDos')e.readOnly=false;}});
+  S.urna1={n:'',date:'',lote:''};S.urna2={n:'',date:'',lote:''};S.urna3={n:'',date:'',lote:''};
+  document.getElementById('totBan').style.display='none';
+  const b=document.getElementById('dosWrap').querySelector('.aut');if(b)b.remove();
+}
+function updStagedUI(){
+  const n=S.staged.length;
+  const sb=document.getElementById('sbdg'), be=document.getElementById('bexp'),
+        rc=document.getElementById('rcnt'), gc=document.getElementById('gcnt');
+  if(n>0){sb.style.display='inline-block';sb.textContent=n+' guardado'+(n===1?'':'s');
+    be.disabled=false;rc.textContent=` (${n})`;gc.textContent=` (${n})`;}
+  else{sb.style.display='none';be.disabled=true;rc.textContent='';gc.textContent='';}
+}
+
+// ══════════════════════════════════════════════════════
+// EXPORT DIALOG  — unificado para form / month / weekly
+// ══════════════════════════════════════════════════════
+const EX_LABELS = {form:'Formulario',month:'Dosis mensual',weekly:'Tabla anual'};
+
+function openExDlg(ctx){
+  if(ctx==='form'&&!S.staged.length){toast('No hay registros para exportar');return;}
+  S.exCtx=ctx;
+  document.getElementById('exctx').textContent=EX_LABELS[ctx]||'';
+  document.getElementById('exov').classList.add('on');
+}
+function closeExDlg(){document.getElementById('exov').classList.remove('on');}
+
+function doExport(fmt_){
+  closeExDlg();
+  const ctx=S.exCtx;
+  let filename='', content='', mime='', bytes=0;
+
+  if(ctx==='form'){
+    if(fmt_==='csv')       {[content,mime]=buildFormCSV();  filename=`irradiacion_export_${dateStamp()}.csv`;}
+    else if(fmt_==='json') {content=JSON.stringify(S.staged,null,2);mime='application/json';filename=`irradiacion_export_${dateStamp()}.json`;}
+    else                   {content=buildFormTXT();mime='text/plain;charset=utf-8;';filename=`irradiacion_export_${dateStamp()}.txt`;}
+  } else if(ctx==='month'){
+    if(fmt_==='csv')       {[content,mime]=buildMonthCSV(); filename=`dosis_mensual_${dateStamp()}.csv`;}
+    else if(fmt_==='json') {content=buildMonthJSON();mime='application/json';filename=`dosis_mensual_${dateStamp()}.json`;}
+    else                   {content=buildMonthTXT();mime='text/plain;charset=utf-8;';filename=`dosis_mensual_${dateStamp()}.txt`;}
+  } else if(ctx==='weekly'){
+    if(fmt_==='csv')       {[content,mime]=buildWeeklyCSV();filename=`dosis_semanal_${dateStamp()}.csv`;}
+    else if(fmt_==='json') {content=buildWeeklyJSON();mime='application/json';filename=`dosis_semanal_${dateStamp()}.json`;}
+    else                   {content=buildWeeklyTXT();mime='text/plain;charset=utf-8;';filename=`dosis_semanal_${dateStamp()}.txt`;}
+  }
+
+  bytes = new Blob(['\uFEFF'+content]).size;
+  dlFile(filename,content,mime);
+  showSaveDlg(filename, fmt_, bytes, ctx);
+}
+
+function dateStamp(){
+  const d=new Date();
+  return `${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}_${String(d.getHours()).padStart(2,'0')}${String(d.getMinutes()).padStart(2,'0')}`;
+}
+
+// ── Save confirm dialog ──────────────────────────────────
+function showSaveDlg(filename, fmt_, bytes, ctx){
+  const fmtUpper=fmt_.toUpperCase();
+  const kbSize=(bytes/1024).toFixed(1);
+  const ctxLabel=EX_LABELS[ctx]||ctx;
+  const now=new Date();
+  const ts=`${String(now.getDate()).padStart(2,'0')}/${String(now.getMonth()+1).padStart(2,'0')}/${now.getFullYear()} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}:${String(now.getSeconds()).padStart(2,'0')}`;
+
+  // Determinar carpeta del navegador (web API no permite acceder a la ruta real,
+  // pero mostramos la carpeta de Descargas del sistema como referencia)
+  const osFolder = navigator.userAgent.includes('Win')
+    ? `C:\\Users\\${S.user||'Usuario'}\\Downloads\\`
+    : navigator.userAgent.includes('Mac')
+      ? `/Users/${S.user||'usuario'}/Downloads/`
+      : `/home/${(S.user||'usuario').toLowerCase()}/Downloads/`;
+
+  const fullPath = osFolder + filename;
+
+  // file ext badge
+  const extEl = document.getElementById('scFext');
+  extEl.textContent = fmtUpper;
+  extEl.className = `fext ${fmt_}`;
+
+  document.getElementById('scFname').textContent = filename;
+  document.getElementById('scFmeta').textContent = `${fmtUpper} · ${kbSize} KB · ${ctxLabel} · ${ts}`;
+
+  // Terminal block
+  document.getElementById('scTerm').innerHTML = `
+    <div class="term-line">
+      <span class="term-prompt">$</span>
+      <span class="term-cmd">vi-export --format ${fmt_} --source ${ctx}</span>
+    </div>
+    <div class="term-line" style="margin-top:4px">
+      <span class="term-prompt"> </span>
+      <span class="term-out">[INFO] Generando archivo ${fmtUpper}…</span>
+    </div>
+    <div class="term-line">
+      <span class="term-prompt"> </span>
+      <span class="term-out">[INFO] ${bytes.toLocaleString()} bytes · UTF-8 BOM</span>
+    </div>
+    <div class="term-line" style="margin-top:4px">
+      <span class="term-prompt">$</span>
+      <span class="term-cmd">save → <span class="term-path">${fullPath}</span></span>
+    </div>
+    <div class="term-line" style="margin-top:4px">
+      <span class="term-prompt"> </span>
+      <span class="term-ok">✔ Archivo guardado correctamente</span>
+    </div>
+    <div class="term-line" style="margin-top:4px">
+      <span class="term-prompt"> </span>
+      <span class="term-dim">${ts}<span class="term-cursor"></span></span>
+    </div>`;
+
+  document.getElementById('scov').classList.add('on');
+}
+function closeScDlg(){document.getElementById('scov').classList.remove('on');}
+
+// ── Builders: FORM ────────────────────────────────────
+function buildFormCSV(){
+  const h=['Fecha Irr.','Semana','Fecha Montaje','Nº Urnas','Conductor','H.Ida Ini','H.Ida Lle',
+           'H.Vta Ini','H.Vta Lle','Tª Ini','Tª Fin','Tª Media','Irradiador','Tasa Gy/s',
+           'Tiempo Exp.(s)','Dosímetros','H.Ini Irr.','H.Fin Irr.','Observaciones'];
+  const rows=S.staged.map(r=>[r.fchIrr?fmt(pd(r.fchIrr)):'',r.semana||'',
+    r.fchMon?fmt(pd(r.fchMon)):'',r.nUrnas||'',r.resp||'',r.hII||'',r.hIL||'',r.hVI||'',r.hVL||'',
+    r.ti||'',r.tf||'',r.tm||'',r.irr||'',r.tasa||'',r.texp||'',r.dos||'',r.hIni||'',r.hFin||'',r.obs||'']);
+  return [[h,...rows].map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\r\n'),'text/csv;charset=utf-8;'];
+}
+function buildFormTXT(){
+  return S.staged.map((r,i)=>{
+    const sep='─'.repeat(42);
+    return [sep,`REGISTRO ${i+1}  [${new Date(r.at).toLocaleString()}]`,sep,
+      `Fecha irradiación : ${r.fchIrr?fmt(pd(r.fchIrr)):'—'}`,
+      `Semana ISO        : ${r.semana||'—'}`,`Fecha montaje     : ${r.fchMon?fmt(pd(r.fchMon)):'—'}`,
+      `Número de urnas   : ${r.nUrnas||'—'}`,`Conductor         : ${r.resp||'—'}`,
+      `H. ida inicio     : ${r.hII||'—'}    H. ida llegada  : ${r.hIL||'—'}`,
+      `H. vta inicio     : ${r.hVI||'—'}    H. vta llegada  : ${r.hVL||'—'}`,
+      `Tª inicial        : ${r.ti||'—'} °C`,`Tª final          : ${r.tf||'—'} °C`,
+      `Tª media          : ${r.tm||'—'} °C`,`Irradiador        : ${r.irr||'—'}`,
+      `Tasa Co-60        : ${r.tasa||'—'} Gy/s`,`Tiempo exposición : ${r.texp||'—'} s`,
+      `Dosímetros        : ${r.dos||'—'}`,
+      `H. inicio irr.    : ${r.hIni||'—'}    H. fin irr.     : ${r.hFin||'—'}`,
+      r.obs?`Observaciones     : ${r.obs}`:'',
+    ].filter(Boolean).join('\n');
+  }).join('\n\n');
+}
+
+// ── Builders: MONTH ──────────────────────────────────
+function getMonthData(){
+  const today=new Date(); const y=today.getFullYear(); const m=today.getMonth();
+  const days=new Date(y,m+1,0).getDate(); const rows=[];
+  for(let d=1;d<=days;d++){const dt=new Date(y,m,d);const r=rate(dt);rows.push({date:dt,r,t:S.dose/r});}
+  return rows;
+}
+function buildMonthCSV(){
+  const rows=[['Día','Tasa Gy/s','Tiempo (s)'],...getMonthData().map(x=>[fmt(x.date),x.r.toFixed(6),x.t.toFixed(1)])];
+  return [rows.map(r=>r.join(',')).join('\r\n'),'text/csv;charset=utf-8;'];
+}
+function buildMonthJSON(){ return JSON.stringify(getMonthData().map(x=>({fecha:fmt(x.date),tasa:x.r.toFixed(6),tiempo_s:x.t.toFixed(1)})),null,2); }
+function buildMonthTXT(){
+  const d=new Date(); const MES=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+  const hdr=`DOSIS MENSUAL — ${MES[d.getMonth()]} ${d.getFullYear()} — Dosis activa: ${S.dose} Gy\n${'═'.repeat(50)}\n`;
+  return hdr+getMonthData().map(x=>`${fmt(x.date).padEnd(12)} ${String(x.r.toFixed(6)).padStart(12)} Gy/s   ${String(x.t.toFixed(1)).padStart(10)} s`).join('\n');
+}
+
+// ── Builders: WEEKLY ─────────────────────────────────
+function getWeeklyData(){
+  const today=new Date(); const y=today.getFullYear();
+  const jan4=new Date(y,0,4); const fm=new Date(jan4);
+  fm.setDate(jan4.getDate()-(jan4.getDay()+6)%7); const rows=[];
+  for(let wk=1;wk<=52;wk++){
+    const mon=new Date(fm); mon.setDate(fm.getDate()+(wk-1)*7);
+    const sun=new Date(mon); sun.setDate(mon.getDate()+6);
+    const wed=new Date(mon); wed.setDate(mon.getDate()+2);
+    rows.push({wk,mon,sun,t:S.dose/rate(wed)});
+  }
+  return rows;
+}
+function buildWeeklyCSV(){
+  const rows=[['Semana','Rango','Tiempo (s)'],...getWeeklyData().map(x=>[x.wk,`${fmt(x.mon)} - ${fmt(x.sun)}`,x.t.toFixed(1)])];
+  return [rows.map(r=>r.join(',')).join('\r\n'),'text/csv;charset=utf-8;'];
+}
+function buildWeeklyJSON(){ return JSON.stringify(getWeeklyData().map(x=>({semana:x.wk,desde:fmt(x.mon),hasta:fmt(x.sun),tiempo_s:x.t.toFixed(1)})),null,2); }
+function buildWeeklyTXT(){
+  const y=new Date().getFullYear();
+  const hdr=`TABLA ANUAL ${y} — Dosis activa: ${S.dose} Gy\n${'═'.repeat(50)}\n`;
+  return hdr+getWeeklyData().map(x=>`Sem ${String(x.wk).padStart(2,'0')}   ${fmt(x.mon)} – ${fmt(x.sun)}   ${String(x.t.toFixed(1)).padStart(10)} s`).join('\n');
+}
+
+function dlFile(name,content,mime){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob(['\uFEFF'+content],{type:mime}));
+  a.download=name; a.click(); URL.revokeObjectURL(a.href);
+}
+
+// ══════════════════════════════════════════════════════
+// RECORDS
+// ══════════════════════════════════════════════════════
+function renderRecs(){
+  const list=document.getElementById('recList');
+  if(!S.staged.length){list.innerHTML='<div class="remp">No hay registros guardados</div>';return;}
+  list.innerHTML=S.staged.map((r,i)=>`
+    <div class="ritem">
+      <div class="rdate">📋 ${r.fchIrr?fmt(pd(r.fchIrr)):'Sin fecha'} — Sem. ${r.semana||'?'}</div>
+      <div class="rdets">
+        <span>Urnas: <strong>${r.nUrnas||'—'}</strong></span>
+        <span>Tiempo: <strong>${r.texp||'—'} s</strong></span>
+        <span>Dosím.: <strong>${r.dos||'—'}</strong></span>
+        <span>Conductor: <strong>${r.resp||'—'}</strong></span>
+        <span>Tasa: <strong>${r.tasa?parseFloat(r.tasa).toFixed(5):'—'} Gy/s</strong></span>
+        <span>Tª media: <strong>${r.tm||'—'} °C</strong></span>
+      </div>
+      ${r.obs?`<div class="robs">📝 ${r.obs.substring(0,100)}${r.obs.length>100?'…':''}</div>`:''}`
+  ).join('<div style="height:8px"></div>');
+}
+function clearRecs(){
+  if(!confirm('¿Eliminar todos los registros?'))return;
+  S.staged=[];LS.setS([]);updStagedUI();renderRecs();toast('Registros eliminados');
+}
+
+// ══════════════════════════════════════════════════════
+// TODAY
+// ══════════════════════════════════════════════════════
+function calcToday(){
+  const v=parseFloat(document.getElementById('tdose').value);
+  if(isNaN(v)||v<=0){toast('Introduce una dosis válida');return;}
+  const today=new Date(); const t=tExp(v,today);
+  document.getElementById('tdresT').textContent=t.toFixed(1);
+  document.getElementById('tdresD').textContent=`${fmt(today)} · Dosis: ${v} Gy · Tasa: ${rate(today).toFixed(6)} Gy/s`;
+  document.getElementById('todayRes').style.display='block';
+}
+
+// ══════════════════════════════════════════════════════
+// MONTHLY
+// ══════════════════════════════════════════════════════
+const MES=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+function renderMonth(){
+  const today=new Date(); const y=today.getFullYear(); const m=today.getMonth();
+  document.getElementById('mthTitle').textContent=`${MES[m]} ${y}`;
+  const days=new Date(y,m+1,0).getDate(); let html='';
+  for(let d=1;d<=days;d++){
+    const dt=new Date(y,m,d); const r=rate(dt); const t=(S.dose/r).toFixed(1);
+    const hl=dt.toDateString()===today.toDateString();
+    html+=`<tr class="${hl?'hl':''}"><td>${fmt(dt)}</td><td>${r.toFixed(4)}</td><td>${t}</td></tr>`;
+  }
+  document.getElementById('monBody').innerHTML=html;
+}
+
+// ══════════════════════════════════════════════════════
+// WEEKLY
+// ══════════════════════════════════════════════════════
+function renderWeekly(){
+  const today=new Date(); const y=today.getFullYear(); const curWk=isoWk(today);
+  document.getElementById('wkTitle').textContent=`Tabla anual ${y}`;
+  const jan4=new Date(y,0,4); const fm=new Date(jan4);
+  fm.setDate(jan4.getDate()-(jan4.getDay()+6)%7); let html='';
+  for(let wk=1;wk<=52;wk++){
+    const mon=new Date(fm); mon.setDate(fm.getDate()+(wk-1)*7);
+    const sun=new Date(mon); sun.setDate(mon.getDate()+6);
+    const wed=new Date(mon); wed.setDate(mon.getDate()+2);
+    const t=(S.dose/rate(wed)).toFixed(1); const hl=wk===curWk;
+    html+=`<tr class="${hl?'hl':''}"><td><b>${wk}</b></td><td style="font-size:11px">${fmt(mon)}–${fmt(sun)}</td><td>${t}</td></tr>`;
+  }
+  document.getElementById('wkBody').innerHTML=html;
+}
+
+// ══════════════════════════════════════════════════════
+// MULTIDOSIS
+// ══════════════════════════════════════════════════════
+function renderMD(){
+  const today=new Date(); const r=rate(today);
+  document.getElementById('mdCont').innerHTML=S.md.map((dosis,i)=>{
+    const act=dosis>0; const tStr=act?(dosis/r).toFixed(1)+' s':'—';
+    return `<div class="dc ${act?'on':''}" id="mdc${i}">
+      <div class="dch">
+        <div class="dnum">${i+1}</div>
+        <div class="dtit">Entrada ${i+1}</div>
+        <div class="apill">Activa</div>
+      </div>
+      <div class="dcb">
+        <div>
+          <div class="srow"><span class="slbl">Dosis</span><span class="sval" id="mdv${i}">${dosis} Gy</span></div>
+          <input type="range" min="0" max="150" step="1" value="${dosis}" oninput="upMD(${i},this.value)">
+        </div>
+        <div class="tres">
+          <span class="treslbl">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Tiempo de irradiación
+          </span>
+          <span class="tresval" id="mdt${i}">${tStr}</span>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  updMDSummary();
+}
+function upMD(i,v){
+  S.md[i]=parseInt(v); LS.setMD(S.md);
+  const today=new Date(); const r=rate(today); const act=S.md[i]>0;
+  document.getElementById('mdv'+i).textContent=S.md[i]+' Gy';
+  document.getElementById('mdt'+i).textContent=act?(S.md[i]/r).toFixed(1)+' s':'—';
+  document.getElementById('mdc'+i).classList.toggle('on',act);
+  updMDSummary();
+}
+function updMDSummary(){
+  const a=S.md.filter(d=>d>0).length; const s=document.getElementById('mdSumm');
+  if(a>0){s.style.display='flex';document.getElementById('mdSummTxt').textContent=`${a} entrada${a===1?'':'s'} configurada${a===1?'':'s'}`;}
+  else s.style.display='none';
+}
+function clearMD(){S.md=[0,0,0,0,0,0];LS.setMD(S.md);renderMD();toast('Entradas limpiadas');}
+
+// ══════════════════════════════════════════════════════
+// SETTINGS
+// ══════════════════════════════════════════════════════
+function renderSettings(){
+  document.getElementById('sdose').value=S.dose;
+  document.getElementById('admSec').style.display=S.isAdmin?'flex':'none';
+  if(S.isAdmin)renderUsrs();
+}
+function saveDose(){
+  const v=parseFloat(document.getElementById('sdose').value);
+  if(isNaN(v)||v<=0){toast('Dosis inválida');return;}
+  S.dose=v;LS.setD(v);
+  document.getElementById('dbdg').textContent=v+' Gy';
+  document.getElementById('mdose').textContent=v;
+  if(document.getElementById('fchIrr').value)onFecha();
+  toast('✓ Dosis actualizada a '+v+' Gy');
+}
+function addUsr(){
+  const name=document.getElementById('nusr').value.trim();
+  const pass=document.getElementById('npass').value;
+  const role=document.getElementById('nrole').value;
+  if(!name||!pass){toast('Rellena usuario y contraseña');return;}
+  const users=LS.users();
+  if(users.find(u=>u.name.toLowerCase()===name.toLowerCase())){toast('El usuario ya existe');return;}
+  users.push({name,pass,role,att:0,locked:false});LS.setU(users);
+  document.getElementById('nusr').value='';document.getElementById('npass').value='';
+  renderUsrs();toast(`✓ Usuario "${name}" creado`);
+}
+function renderUsrs(){
+  const users=LS.users();
+  document.getElementById('usrList').innerHTML=users.length===0
+    ?'<div style="font-size:13px;color:var(--txt3)">No hay usuarios</div>'
+    :users.map((u,i)=>`
+      <div style="display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--brd);font-size:13px">
+        <span style="flex:1;font-weight:600">${u.name}</span>
+        <span style="color:var(--txt3)">${u.role}</span>
+        ${u.locked
+          ?`<span style="color:var(--red-l);font-size:11px">Bloqueado</span>
+            <button class="btn bo bs" style="padding:3px 8px;font-size:11px" onclick="unlock(${i})">Desbloquear</button>`
+          :`<button class="btn br bs" style="padding:3px 8px;font-size:11px" onclick="delUsr(${i})">Eliminar</button>`}
+      </div>`).join('');
+}
+function delUsr(i){
+  const users=LS.users();
+  if(users[i].role==='admin'&&users.filter(u=>u.role==='admin').length===1){toast('No puedes eliminar el único Admin');return;}
+  if(!confirm(`¿Eliminar "${users[i].name}"?`))return;
+  users.splice(i,1);LS.setU(users);renderUsrs();toast('Usuario eliminado');
+}
+function unlock(i){const users=LS.users();users[i].locked=false;users[i].att=0;LS.setU(users);renderUsrs();toast('✓ Usuario desbloqueado');}
+
+// ══════════════════════════════════════════════════════
+// TOAST & BOOT
+// ══════════════════════════════════════════════════════
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2600);}
+boot();
+</script>
+</body>
+</html>
